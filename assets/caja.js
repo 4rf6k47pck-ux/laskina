@@ -162,7 +162,7 @@
       <aside class="ticket"><div class="pad" style="padding-bottom:6px"><h2>Ticket</h2></div><div class="tl" id="tl"></div>
         <div class="tf">
           <div class="grid2"><label class="f">Cliente<input class="in" id="tName" maxlength="40" placeholder="Opcional" value="${esc(tk.nombre)}"></label><label class="f">Mesa<input class="in" id="tMesa" maxlength="12" value="${esc(tk.mesa)}"></label></div>
-          <div class="seg" id="tModo"><button data-m="aqui"><span class="sw" style="background:var(--m-aqui)"></span>Aquí</button><button data-m="llevar"><span class="sw" style="background:var(--m-llevar)"></span>Llevar</button><button data-m="recoger"><span class="sw" style="background:var(--m-recoger)"></span>Recolección</button></div>
+          <div class="seg" id="tModo"><button data-m="aqui"><span class="sw" style="background:var(--m-aqui)"></span>Aquí</button><button data-m="llevar"><span class="sw" style="background:var(--m-llevar)"></span>Llevar</button><button data-m="domicilio"><span class="sw" style="background:var(--m-domicilio)"></span>Domicilio</button></div>
           <label class="f">Nota para cocina<input class="in" id="tNotas" maxlength="240" value="${esc(tk.notas)}"></label>
           <div class="sum"><span>Total</span><span class="num" id="tTot"></span></div>
           <div class="grid2"><button class="btn lg" id="tSend">Enviar a cocina</button><button class="btn primary lg" id="tPay">Enviar y cobrar</button></div>
@@ -178,7 +178,7 @@
     $("#pq").oninput=e=>{posQ=e.target.value;$$("#pcats .chip").forEach(x=>x.classList.toggle("on",!posQ&&x.dataset.c===posCat));grid()};
     const sync=()=>{tk.nombre=$("#tName").value;tk.mesa=$("#tMesa").value;tk.notas=$("#tNotas").value};
     ["#tName","#tMesa","#tNotas"].forEach(s=>$(s).oninput=sync);
-    const setM=m=>{tk.modo=m;$$("#tModo button").forEach(b=>b.classList.toggle("on",b.dataset.m===m))};
+    const setM=m=>{tk.modo=m;$$("#tModo button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("#tNotas").placeholder=m==="domicilio"?"Dirección y teléfono del cliente":""};
     $$("#tModo button").forEach(b=>b.onclick=()=>setM(b.dataset.m));setM(tk.modo);
     $("#tSend").onclick=()=>sendPos(false);$("#tPay").onclick=()=>sendPos(true);
     grid();drawTicket();

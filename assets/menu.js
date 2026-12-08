@@ -85,23 +85,24 @@
 
   function openCart(){
     const prof=(()=>{try{return JSON.parse(localStorage.getItem("laskina_cliente"))||{}}catch(e){return{}}})();
-    let modo=MESA?"aqui":(prof.modo||"aqui");
+    let modo=MESA?"aqui":({aqui:1,llevar:1,domicilio:1}[prof.modo]?prof.modo:(prof.modo==="recoger"?"llevar":"aqui"));
     const s=sheet(`
       <div class="sheet-head"><div class="grow"><h2>Tu pedido</h2></div><button class="x" aria-label="Cerrar" id="cx">×</button></div>
       <div id="lines"></div>
       <div class="totalrow"><span>Total</span><span class="num" id="ctot"></span></div>
-      <p class="muted" style="font-size:13px;margin-bottom:16px">Pagas en caja al recoger o al final.</p>
+      <p class="muted" style="font-size:13px;margin-bottom:16px"><span id="payHint">Pagas en caja al recoger o al final.</span></p>
       <div class="stack">
         <label class="f">Tu nombre<input class="in" id="cname" maxlength="40" autocomplete="given-name" value="${esc(prof.nombre||"")}" placeholder="Para llamarte cuando esté listo"></label>
-        <div class="seg" id="cmodo"><button data-m="aqui">Comer aquí</button><button data-m="llevar">Para llevar</button><button data-m="recoger">Recolección</button></div>
+        <div class="seg" id="cmodo"><button data-m="aqui">Comer aquí</button><button data-m="llevar">Para llevar</button><button data-m="domicilio">Servicio a domicilio</button></div>
         <p class="muted" id="modoHint" style="font-size:13px;margin-top:-4px"></p>
+        <div class="stack" id="domF" hidden><label class="f">Dirección de entrega<input class="in" id="cdir" maxlength="140" autocomplete="street-address" value="${esc(prof.dir||"")}" placeholder="Calle, número, colonia y referencia"></label><label class="f">Teléfono<input class="in" id="ctel" maxlength="15" type="tel" inputmode="tel" autocomplete="tel" value="${esc(prof.tel||"")}" placeholder="Para avisarte cuando vamos"></label></div>
         <label class="f" id="mesaF">Mesa (opcional)<input class="in" id="cmesa" maxlength="12" value="${esc(MESA)}" inputmode="numeric"></label>
         <label class="f">Notas para cocina (opcional)<input class="in" id="cnotas" maxlength="240"></label>
         <p class="err" id="cerr" hidden></p>
         <button class="btn primary lg block" id="send">Enviar pedido</button>
       </div>`);
     $("#cx",s).onclick=closeSheet;
-    const setModo=m=>{modo=m;s.querySelectorAll("#cmodo button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("#mesaF",s).hidden=m!=="aqui";$("#modoHint",s).textContent={aqui:"Te lo llevamos o te llamamos por tu nombre.",llevar:"Lo preparamos para llevar; espéralo en el local.",recoger:"Lo pides ahora y pasas por él cuando esté listo."}[m]};
+    const setModo=m=>{modo=m;s.querySelectorAll("#cmodo button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("#mesaF",s).hidden=m!=="aqui";$("#domF",s).hidden=m!=="domicilio";$("#payHint",s).textContent=m==="domicilio"?"Pagas al recibir tu pedido.":"Pagas en caja al recoger o al final.";$("#modoHint",s).textContent={aqui:"Te lo llevamos o te llamamos por tu nombre.",llevar:"Lo preparamos para llevar; espéralo en el local.",domicilio:"Te lo llevamos a tu casa. Escribe tu dirección y teléfono."}[m]};
     s.querySelectorAll("#cmodo button").forEach(b=>b.onclick=()=>setModo(b.dataset.m));setModo(modo);
     const draw=()=>{
       if(!cart.length){closeSheet();renderMenu();return}
@@ -116,10 +117,15 @@
     $("#send",s).onclick=async()=>{
       const nombre=$("#cname",s).value.trim(),err=$("#cerr",s);err.hidden=true;
       if(!nombre){err.hidden=false;err.textContent="Escribe tu nombre para llamarte.";$("#cname",s).focus();return}
+      const dir=$("#cdir",s).value.trim(),tel=$("#ctel",s).value.trim();
+      if(modo==="domicilio"&&!dir){err.hidden=false;err.textContent="Escribe la dirección de entrega.";$("#cdir",s).focus();return}
+      if(modo==="domicilio"&&tel.replace(/\D/g,"").length<8){err.hidden=false;err.textContent="Escribe un teléfono para contactarte.";$("#ctel",s).focus();return}
+      const nota=$("#cnotas",s).value.trim();
+      const notas=modo==="domicilio"?["Domicilio: "+dir,"Tel: "+tel,nota].filter(Boolean).join(" · ").slice(0,240):nota;
       const btn=$("#send",s);btn.disabled=true;btn.textContent="Enviando…";
       try{
-        const r=await api.orders.create({items:cart,nombre,modo,mesa:modo==="aqui"?$("#cmesa",s).value.trim():"",notas:$("#cnotas",s).value.trim(),canal:"qr"});
-        try{localStorage.setItem("laskina_cliente",JSON.stringify({nombre,modo}));localStorage.setItem(ORDER_KEY,JSON.stringify({id:r.id,token:r.token,folio:r.folio}))}catch(e){}
+        const r=await api.orders.create({items:cart,nombre,modo,mesa:modo==="aqui"?$("#cmesa",s).value.trim():"",notas,canal:"qr"});
+        try{localStorage.setItem("laskina_cliente",JSON.stringify({nombre,modo,dir:modo==="domicilio"?dir:(prof.dir||""),tel:modo==="domicilio"?tel:(prof.tel||"")}));localStorage.setItem(ORDER_KEY,JSON.stringify({id:r.id,token:r.token,folio:r.folio}))}catch(e){}
         cart=[];saveCart();closeSheet();
         showStatus({id:r.id,token:r.token,folio:r.folio},{folio:r.folio,status:"nuevo",total:r.total});
       }catch(x){err.hidden=false;err.textContent=x.message||"No se pudo enviar. Intenta de nuevo.";btn.disabled=false;btn.textContent="Enviar pedido"}

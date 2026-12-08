@@ -98,8 +98,8 @@
     return { product_id: p.id, name: p.name, qty, unit_price: r.unit, options: r.options, note: (it.note || "").slice(0, 140) };
   }
   // Código de color de La 'Skina por modalidad
-  const MODES = { aqui: { label: "Comer aquí", short: "Aquí" }, llevar: { label: "Para llevar", short: "Para llevar" }, recoger: { label: "Recolección", short: "Recolección" } };
-  const MODE_OF = m => (m === "llevar" || m === "recoger") ? m : "aqui";
+  const MODES = { aqui: { label: "Comer aquí", short: "Aquí" }, llevar: { label: "Para llevar", short: "Para llevar" }, domicilio: { label: "A domicilio", short: "Domicilio" }, recoger: { label: "Recolección", short: "Recolección" } };
+  const MODE_OF = m => (m === "llevar" || m === "domicilio" || m === "recoger") ? m : "aqui";
   const modeChip = (o, extra) => { const m = MODE_OF(o.mode); return `<span class="mchip m-${m}">${MODES[m].label}${m === "aqui" && o.table_label ? " · Mesa " + esc(o.table_label) : ""}${extra || ""}</span>`; };
   const optText = o => Object.entries(o || {}).map(([k, v]) => Array.isArray(v) ? (v.length ? "+ " + v.join(", ") : "") : v).filter(Boolean).join(" · ");
 

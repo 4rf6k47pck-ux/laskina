@@ -4,7 +4,7 @@
 @font-face{font-family:"Nunito Sans";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/nunito-sans-latin-800-normal.woff2) format("woff2")}
 /* La 'Skina · estilos del sistema (limpio, pocos colores) */
 :root{
-  --m-aqui:#3E9A4B; --m-aqui-soft:#E2F1DE; --m-llevar:#F2C300; --m-llevar-soft:#FFF5C7; --m-recoger:#E8659E; --m-recoger-soft:#FCE3EE;
+  --m-aqui:#3E9A4B; --m-aqui-soft:#E2F1DE; --m-llevar:#F2C300; --m-llevar-soft:#FFF5C7; --m-recoger:#E8659E; --m-recoger-soft:#FCE3EE; --m-domicilio:#2F7FD1; --m-domicilio-soft:#DCEBFA;
   
   --bg:#F5F5F2; --surface:#FFFFFF; --ink:#1B1F18; --muted:#6B7066; --line:#E3E3DE; --line-2:#D3D3CC;
   --accent:#355E1B; --accent-ink:#FFFFFF; --accent-soft:#EDF2E8;
@@ -99,7 +99,8 @@ table.t .r{text-align:right}
 .mchip.m-aqui{background:var(--m-aqui-soft)}.mchip.m-aqui:before{background:var(--m-aqui)}
 .mchip.m-llevar{background:var(--m-llevar-soft)}.mchip.m-llevar:before{background:var(--m-llevar)}
 .mchip.m-recoger{background:var(--m-recoger-soft)}.mchip.m-recoger:before{background:var(--m-recoger)}
-.mb-aqui{--mc:var(--m-aqui);--ms:var(--m-aqui-soft)}.mb-llevar{--mc:var(--m-llevar);--ms:var(--m-llevar-soft)}.mb-recoger{--mc:var(--m-recoger);--ms:var(--m-recoger-soft)}
+.mchip.m-domicilio{background:var(--m-domicilio-soft)}.mchip.m-domicilio:before{background:var(--m-domicilio)}
+.mb-aqui{--mc:var(--m-aqui);--ms:var(--m-aqui-soft)}.mb-llevar{--mc:var(--m-llevar);--ms:var(--m-llevar-soft)}.mb-recoger{--mc:var(--m-recoger);--ms:var(--m-recoger-soft)}.mb-domicilio{--mc:var(--m-domicilio);--ms:var(--m-domicilio-soft)}
 .seg button[data-m] .sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
 
 /* acceso */
