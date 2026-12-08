@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La ’Skina · Haz tu pedido</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  body{background:var(--surface)}
+  .wrap{max-width:680px;margin:0 auto}
+  .hero{padding:18px 18px 6px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+  .hero h1{font-size:24px}
+  .hero p{color:var(--muted);font-size:14px;margin-top:4px}
+  .cats{position:sticky;top:58px;z-index:10;background:var(--surface);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .sec{padding:18px 18px 4px;scroll-margin-top:118px}
+  .sec h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:4px}
+  .prod{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
+  .prod .info{flex:1;min-width:0}
+  .prod .name{font-weight:800;font-size:16px}
+  .prod .desc{color:var(--muted);font-size:13px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .prod .price{font-weight:800;margin-top:6px}
+  .prod .add{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;flex:none;background:var(--surface)}
+  .prod .ph{position:relative;flex:none;width:104px;height:104px}
+  .prod .ph img{width:100%;height:100%;object-fit:cover;border-radius:12px;background:var(--bg);display:block}
+  .prod .ph .add{position:absolute;right:-6px;bottom:-6px;width:34px;height:34px;font-size:20px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .prod.off .ph img{filter:grayscale(.6);opacity:.7}
+  .shero{position:relative;margin:-20px -18px 16px;aspect-ratio:4/3;max-height:46vh;width:calc(100% + 36px);background:var(--bg);border-radius:18px 18px 0 0;overflow:hidden}
+  .shero img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s}
+  .shero .x{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.92)}
+  @media (min-width:760px){.shero{border-radius:16px 16px 0 0}}
+  .line .th{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:var(--bg)}
+  .prod.off{cursor:default}
+  .prod.off .price{color:var(--muted);font-weight:700;font-size:13px}
+  .prod .incart{font-size:12px;font-weight:800;color:var(--accent);margin-top:4px}
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--surface) 70%,rgba(255,255,255,0));z-index:15}
+  .bar .btn{max-width:648px;margin:0 auto;width:100%;justify-content:space-between}
+  .spacer{height:110px}
+  .prod .ptag{margin-bottom:4px}
+  .line{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .line .grow{flex:1;min-width:0}
+  .line .sub{color:var(--muted);font-size:13px}
+  .totalrow{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding:14px 0 4px}
+  .status{max-width:520px;margin:0 auto;padding:36px 22px 40px;text-align:center;display:grid;gap:14px}
+  .folio{font-size:64px;font-weight:800;line-height:1;letter-spacing:-.02em}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 4px;text-align:center}
+  .steps div{font-size:12px;font-weight:800;color:var(--muted);padding-top:10px;border-top:4px solid var(--line)}
+  .steps div.on{color:var(--ink);border-color:var(--accent)}
+  .note{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="assets/logo.png" alt="La ’Skina" class="logo">
+  <div class="grow"></div>
+  <span class="meta" id="mesaTag"></span>
+</header>
+<main id="app" class="wrap"><p class="empty">Cargando menú…</p></main>
+
+<script src="assets/config.js"></script>
+<script src="assets/seed.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/menu.js"></script>
+</body>
+</html>

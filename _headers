@@ -1,0 +1,27 @@
+# Cabeceras HTTP de Netlify · La 'Skina
+# [ISO 27002 8.9 / 8.24 / 8.26] Si cambias de proyecto de Supabase, actualiza el dominio en la CSP.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://wmwcuznuobeirkyemomh.supabase.co; font-src 'self'; connect-src 'self' https://wmwcuznuobeirkyemomh.supabase.co wss://wmwcuznuobeirkyemomh.supabase.co; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Cache-Control: no-cache
+
+/caja.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/cocina.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/assets/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+

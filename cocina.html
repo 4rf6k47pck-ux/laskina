@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La ’Skina · Cocina</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/app.css">
+<style>
+  .board{padding:18px;display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+  @media (max-width:900px){.board{grid-template-columns:1fr}}
+  .head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+  .head .n{font-size:13px;color:var(--muted);font-weight:700}
+  .tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .tk{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+  .tk.late{border-color:var(--danger);box-shadow:inset 4px 0 0 var(--danger)}
+  .tk.fresh{animation:pop .9s ease-out}
+  @keyframes pop{0%{box-shadow:0 0 0 4px var(--accent-soft)}100%{box-shadow:none}}
+  .tk-h{display:flex;align-items:flex-start;gap:10px;padding:14px 14px 10px;border-bottom:1px solid var(--line);background:var(--ms);border-top:8px solid var(--mc)}
+  .tk-h .who .mchip{margin-top:4px;background:var(--surface)}
+  .tk-h .folio{font-size:26px;font-weight:800;line-height:1}
+  .tk-h .who{flex:1;min-width:0}
+  .tk-h .who b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tk-h .who>span{font-size:12px;color:var(--muted);font-weight:700;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+  .tk-h .t{font-size:13px;font-weight:800;color:var(--muted);text-align:right;white-space:nowrap}
+  .tk.late .tk-h .t{color:var(--danger)}
+  .tk ul{list-style:none;margin:0;padding:8px 14px;flex:1}
+  .tk li{padding:7px 0;border-bottom:1px dashed var(--line)}
+  .tk li:last-child{border-bottom:0}
+  .tk li .q{font-weight:800;display:inline-block;min-width:28px}
+  .tk li .nm{font-weight:800}
+  .tk li .op{display:block;font-size:13px;color:var(--muted);padding-left:28px}
+  .tk li .nt{display:block;font-size:13px;font-weight:800;padding-left:28px}
+  .tk .notes{margin:0 14px 10px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:13px;font-weight:700}
+  .tk .go{margin:0 14px 14px}
+  .done{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+  .done h3{padding:14px 14px 8px}
+  .done .it{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+  .done .it .grow{flex:1;min-width:0}
+  .done .it b{font-size:15px}
+  .done .it span{font-size:12px;color:var(--muted)}
+  .bigempty{padding:70px 20px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line-2);border-radius:14px}
+  .bigempty b{display:block;font-size:18px;color:var(--ink);margin-bottom:4px}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="assets/logo.png" alt="La ’Skina" class="logo">
+  <span class="title">Cocina</span>
+  <span class="grow"></span>
+  <span class="meta"><span class="dot" id="live"></span><span id="clock" class="num"></span></span>
+  <button class="btn sm" id="sound">Activar sonido</button>
+  <a class="btn sm ghost" id="toCaja" href="caja.html" hidden>Caja</a>
+  <button class="btn sm ghost" id="out">Salir</button>
+</header>
+<main id="app"></main>
+
+<script src="assets/config.js"></script>
+<script src="assets/seed.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/cocina.js"></script>
+</body>
+</html>
