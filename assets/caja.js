@@ -424,6 +424,12 @@
   }
 
   // ======================= INVENTARIO =======================
+  const UNITS=[["pza","Pieza"],["kg","Kilo (kg)"],["g","Gramo (g)"],["L","Litro (L)"],["ml","Mililitro (ml)"],["paquete","Paquete"],["caja","Caja"]];
+  const UNIT_STEP={kg:0.5,L:0.5,g:100,ml:100};
+  const stepOf=u=>UNIT_STEP[u]||1;
+  const qfmt=v=>{const n=Math.round((+v||0)*1000)/1000;return n.toLocaleString("es-MX",{maximumFractionDigits:3})};
+  const r3=v=>Math.round(v*1000)/1000;
+  const qnum=v=>{const t=String(v).trim();return num(/^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(t)?t:t.replace(",","."))};
   async function vInventario(){
     const T=api.table("inventory");let rows=[];
     try{rows=(await T.list()).sort((a,b)=>a.name.localeCompare(b.name))}catch(e){toast(e.message,"bad")}
@@ -432,22 +438,22 @@
       <div class="vh"><h1>Inventario</h1>${low.length?`<span class="badge warn">${low.length} por surtir</span>`:""}<span class="grow"></span><button class="btn primary" id="inew">Agregar insumo</button></div>
       <div class="card"><table class="t"><thead><tr><th>Insumo</th><th>Existencia</th><th>Unidad</th><th>Mínimo</th><th></th></tr></thead><tbody>
       ${rows.map(r=>{const isLow=n0(r.min_qty)>0&&n0(r.qty)<=n0(r.min_qty);return `<tr><td><b>${esc(r.name)}</b>${isLow?` <span class="badge warn">Surtir</span>`:""}</td>
-        <td><div class="row" style="gap:6px"><button class="btn sm" data-dec="${r.id}">−</button><input class="in pin num" style="width:84px;text-align:center" data-qty="${r.id}" value="${n0(r.qty)}" inputmode="decimal"><button class="btn sm" data-inc="${r.id}">+</button></div></td>
-        <td class="muted">${esc(r.unit)}</td><td class="num">${n0(r.min_qty)}</td><td class="r"><button class="btn sm ghost" data-ied="${r.id}">Editar</button></td></tr>`}).join("")||`<tr><td colspan="5" class="empty">Agrega tus insumos (pan, carnes, quesos, desechables…) y su mínimo para saber cuándo surtir.</td></tr>`}
+        <td><div class="row" style="gap:6px"><button class="btn sm" data-dec="${r.id}" title="−${stepOf(r.unit)} ${esc(r.unit)}">−</button><input class="in pin num" style="width:84px;text-align:center" data-qty="${r.id}" value="${qfmt(r.qty)}" inputmode="decimal"><button class="btn sm" data-inc="${r.id}" title="+${stepOf(r.unit)} ${esc(r.unit)}">+</button></div></td>
+        <td class="muted">${esc(r.unit)}</td><td class="num">${qfmt(r.min_qty)} ${esc(r.unit)}</td><td class="r"><button class="btn sm ghost" data-ied="${r.id}">Editar</button></td></tr>`}).join("")||`<tr><td colspan="5" class="empty">Agrega tus insumos (pan, carnes, quesos, desechables…) y su mínimo para saber cuándo surtir.</td></tr>`}
       </tbody></table></div></div>`;
-    const setQty=async(id,q)=>{const r=rows.find(x=>x.id===id);try{await T.save(Object.assign({},r,{qty:Math.max(0,q)}));vInventario()}catch(e){toast(e.message,"bad")}};
-    $$("[data-dec]").forEach(b=>b.onclick=()=>{const r=rows.find(x=>x.id===+b.dataset.dec);setQty(r.id,n0(r.qty)-1)});
-    $$("[data-inc]").forEach(b=>b.onclick=()=>{const r=rows.find(x=>x.id===+b.dataset.inc);setQty(r.id,n0(r.qty)+1)});
-    $$("[data-qty]").forEach(i=>i.onchange=()=>setQty(+i.dataset.qty,num(i.value)));
+    const setQty=async(id,q)=>{const r=rows.find(x=>x.id===id);try{await T.save(Object.assign({},r,{qty:Math.max(0,r3(q))}));vInventario()}catch(e){toast(e.message,"bad")}};
+    $$("[data-dec]").forEach(b=>b.onclick=()=>{const r=rows.find(x=>x.id===+b.dataset.dec);setQty(r.id,n0(r.qty)-stepOf(r.unit))});
+    $$("[data-inc]").forEach(b=>b.onclick=()=>{const r=rows.find(x=>x.id===+b.dataset.inc);setQty(r.id,n0(r.qty)+stepOf(r.unit))});
+    $$("[data-qty]").forEach(i=>i.onchange=()=>setQty(+i.dataset.qty,qnum(i.value)));
     const edit=r=>{const isNew=!r;r=r||{name:"",unit:"pza",qty:0,min_qty:0};
       const s=sheet(`<div class="sheet-head"><div class="grow"><h2>${isNew?"Agregar insumo":"Editar insumo"}</h2></div><button class="x" id="cx">×</button></div>
         <form class="stack" id="ifm"><label class="f">Nombre<input class="in" name="name" required value="${esc(r.name)}"></label>
-        <div class="grid2"><label class="f">Unidad<input class="in" name="unit" list="units" value="${esc(r.unit)}"><datalist id="units"><option value="pza"><option value="kg"><option value="g"><option value="L"><option value="paquete"><option value="caja"></datalist></label>
-        <label class="f">Existencia<input class="in num" name="qty" inputmode="decimal" value="${n0(r.qty)}"></label></div>
+        <div class="grid2"><label class="f">Unidad<select class="in" name="unit">${(UNITS.some(u=>u[0]===r.unit)?UNITS:UNITS.concat([[r.unit,r.unit]])).map(u=>`<option value="${esc(u[0])}"${u[0]===r.unit?" selected":""}>${esc(u[1])}</option>`).join("")}</select></label>
+        <label class="f">Existencia<input class="in num" name="qty" inputmode="decimal" value="${n0(r.qty)}" placeholder="Ej. 2.5"></label></div>
         <label class="f">Mínimo (avisa cuando llegue a esta cantidad)<input class="in num" name="min_qty" inputmode="decimal" value="${n0(r.min_qty)}"></label>
         <div class="row">${isNew?"":`<button type="button" class="btn ghost danger" id="idel">Eliminar</button>`}<span style="flex:1"></span><button class="btn primary">Guardar</button></div></form>`);
       $("#cx",s).onclick=closeSheet;const f=$("#ifm",s);
-      f.onsubmit=async e=>{e.preventDefault();try{await T.save(Object.assign({},isNew?{}:r,{name:f.name.value.trim(),unit:f.unit.value.trim()||"pza",qty:num(f.qty.value),min_qty:num(f.min_qty.value)}));closeSheet();vInventario()}catch(x){toast(x.message,"bad")}};
+      f.onsubmit=async e=>{e.preventDefault();try{await T.save(Object.assign({},isNew?{}:r,{name:f.name.value.trim(),unit:f.unit.value.trim()||"pza",qty:r3(qnum(f.qty.value)),min_qty:r3(qnum(f.min_qty.value))}));closeSheet();vInventario()}catch(x){toast(x.message,"bad")}};
       const d=$("#idel",s);if(d)d.onclick=async()=>{if(!await ask("¿Eliminar "+r.name+"?",{ok:"Eliminar",danger:true}))return;await T.remove(r.id);closeSheet();vInventario()};
     };
     $("#inew").onclick=()=>edit(null);
